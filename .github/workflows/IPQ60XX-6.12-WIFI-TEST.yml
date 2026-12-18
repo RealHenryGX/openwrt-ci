@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout builder
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
 
       - name: Initialize build environment
         env:
@@ -50,6 +52,7 @@ jobs:
       - name: Install feeds and apply configuration
         run: |
           set -euxo pipefail
+          test -f "$GITHUB_WORKSPACE/$CONFIG_FILE"
           cp "$GITHUB_WORKSPACE/$CONFIG_FILE" "$OPENWRT_PATH/.config"
           cd "$OPENWRT_PATH"
           ./scripts/feeds update -a

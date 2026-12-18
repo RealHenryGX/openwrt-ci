@@ -2,6 +2,9 @@ name: IPQ60XX-6.12-WIFI-TEST
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - test/ipq60xx-6.12-wifi-workflow
 
 env:
   REPO_URL: https://github.com/LiBwrt/openwrt-6.x.git

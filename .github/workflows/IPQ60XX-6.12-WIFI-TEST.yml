@@ -50,8 +50,8 @@ jobs:
       - name: Install feeds and apply configuration
         run: |
           set -euxo pipefail
+          cp "$GITHUB_WORKSPACE/$CONFIG_FILE" "$OPENWRT_PATH/.config"
           cd "$OPENWRT_PATH"
-          cp "$GITHUB_WORKSPACE/$CONFIG_FILE" .config
           ./scripts/feeds update -a
           ./scripts/feeds install -a
           chmod +x "$GITHUB_WORKSPACE/$DIY_SCRIPT"

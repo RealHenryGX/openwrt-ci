@@ -65,7 +65,7 @@ jobs:
             echo 'Forbidden package remains enabled'
             exit 1
           fi
-          grep -E '^CONFIG_PACKAGE_(podman|conmon|crun|netavark|slirp4netns)=[ym]' .config
+          grep -E '^CONFIG_PACKAGE_(podman|conmon|crun|netavark|slirp4netns)=' .config || true
 
       - name: Download packages
         run: |

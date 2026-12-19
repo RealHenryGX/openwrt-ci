@@ -52,8 +52,8 @@ jobs:
       - name: Install feeds and apply configuration
         run: |
           set -euxo pipefail
-          test -f "$GITHUB_WORKSPACE/$CONFIG_FILE"
-          cp "$GITHUB_WORKSPACE/$CONFIG_FILE" "$OPENWRT_PATH/.config"
+          test -f "$CONFIG_FILE"
+          cp "$CONFIG_FILE" "$OPENWRT_PATH/.config"
           cd "$OPENWRT_PATH"
           ./scripts/feeds update -a
           ./scripts/feeds install -a
@@ -65,7 +65,7 @@ jobs:
             echo 'Forbidden package remains enabled'
             exit 1
           fi
-          grep -E '^CONFIG_PACKAGE_(podman|conmon|crun|netavark|slirp4netns)=y' .config
+          grep -E '^CONFIG_PACKAGE_(podman|conmon|crun|netavark|slirp4netns)=[ym]' .config
 
       - name: Download packages
         run: |

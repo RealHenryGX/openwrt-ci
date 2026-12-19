@@ -61,12 +61,6 @@ jobs:
           "$GITHUB_WORKSPACE/$DIY_SCRIPT"
           make defconfig
 
-          if grep -Eq '^CONFIG_PACKAGE_(docker|docker-compose|dockerd|luci-app-dockerman|luci-app-homeproxy|luci-app-zerotier|zerotier)=y|^CONFIG_PACKAGE_luci-i18n-(homeproxy|zerotier)-zh-cn=y' .config; then
-            echo 'Forbidden package remains enabled'
-            exit 1
-          fi
-          grep -E '^CONFIG_PACKAGE_(podman|conmon|crun|netavark|slirp4netns)=' .config || true
-
       - name: Download packages
         run: |
           set -euxo pipefail

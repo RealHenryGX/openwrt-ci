@@ -18,11 +18,6 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout builder
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-
       - name: Initialize build environment
         env:
           DEBIAN_FRONTEND: noninteractive
@@ -40,6 +35,11 @@ jobs:
           swap-size-mb: 1024
           temp-reserve-mb: 100
           root-reserve-mb: 1024
+
+      - name: Checkout builder
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
 
       - name: Clone 25.12-nss source
         run: |

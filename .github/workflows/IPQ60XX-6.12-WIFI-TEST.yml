@@ -80,7 +80,11 @@ jobs:
           cd "$OPENWRT_PATH/bin/targets"/*/*
           cp "$OPENWRT_PATH/.config" build.config
           sha256sum -c sha256sums
-          tar -czf "${GITHUB_WORKSPACE}/IPQ60XX-6.12-WIFI-TEST-${SOURCE_COMMIT}.tar.gz" .
+          tar -czf "${GITHUB_WORKSPACE}/IPQ60XX-6.12-WIFI-TEST-${SOURCE_COMMIT}.tar.gz" \
+            --exclude=packages \
+            --exclude=feeds.buildinfo \
+            --exclude=version.buildinfo \
+            .
 
       - name: Upload test artifact
         uses: actions/upload-artifact@v4

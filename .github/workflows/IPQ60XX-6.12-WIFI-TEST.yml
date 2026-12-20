@@ -10,7 +10,6 @@ env:
   REPO_URL: https://github.com/LiBwrt/openwrt-6.x.git
   REPO_BRANCH: 25.12-nss
   CONFIG_FILE: configs/ipq60xx-6.12-wifi.config
-  DIY_SCRIPT: libwrt.sh
   TZ: Asia/Shanghai
 
 jobs:
@@ -57,8 +56,6 @@ jobs:
           cd "$OPENWRT_PATH"
           ./scripts/feeds update -a
           ./scripts/feeds install -a
-          chmod +x "$GITHUB_WORKSPACE/$DIY_SCRIPT"
-          "$GITHUB_WORKSPACE/$DIY_SCRIPT"
           make defconfig
 
       - name: Download packages
